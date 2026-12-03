@@ -1,5 +1,5 @@
 async function loadRSSFeed() {
-    const feedUrl = 'https://news.google.com/rss/search?q=financial+markets&hl=en-US&gl=US&ceid=US:en';
+    const feedUrl = 'https://www.investing.com/rss/news_25.rss';
     const jsonUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&count=50`;
     const newsList = document.getElementById('news-feed');
 
@@ -39,7 +39,7 @@ async function loadRSSFeed() {
 
                             const image = document.createElement('img');
                             image.src = parsedImageUrl.href;
-                            image.alt = '';
+                            image.alt = item.title || 'Gambar berita';
                             image.loading = 'lazy';
                             image.decoding = 'async';
                             image.addEventListener('error', () => imageContainer.remove(), { once: true });
