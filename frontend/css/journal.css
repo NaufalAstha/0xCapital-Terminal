@@ -80,10 +80,45 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
+    flex-direction: column;
 
     margin: 1.5vh;
     padding: 1.5vh;
+    gap: 1.5vh;
 
     background: var(--sec-color);
     color: var(--color);
+}
+
+/* Topbar */
+.container .topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container .topbar p{
+    font-size: 0.75rem;
+}
+
+/* Main */
+.container .main{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container .main .trendIdentify{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: left;
+
+    width: 100%;
+
+    padding: 1rem 5rem;
+
+    background: var(--thrid-color);
 }
