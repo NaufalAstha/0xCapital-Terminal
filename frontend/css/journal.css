@@ -103,22 +103,155 @@ body{
 }
 
 /* Main */
-.container .main{
+.container{
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+
+    width: 30%;
+
+    gap: 1.5vh;
 }
 
-.container .main .trendIdentify{
+.container h4{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Trend Identify */
+.container .trendIdentify{
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
     flex-direction: column;
     text-align: left;
 
     width: 100%;
+    gap: 0.5vh;
 
-    padding: 1rem 5rem;
+    padding: 0.5rem 0.5rem;
 
     background: var(--thrid-color);
+}
+
+.container .trendIdentify .title{
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.container .trendIdentify p{
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Area Identify */
+.container .areaIdentify{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+
+    width: 100%;
+    gap: 0.5vh;
+
+    padding: 0.5rem 0.5rem;
+
+    background: var(--thrid-color);
+}
+
+.container .areaIdentify .title{
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.container .areaIdentify p{
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Stoch Identify */
+.container .stochIdentify{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+
+    width: 100%;
+    gap: 0.5vh;
+
+    padding: 0.5rem 0.5rem;
+
+    background: var(--thrid-color);
+}
+
+.container .stochIdentify .title{
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.container .stochIdentify p{
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* EMA Identify */
+.container .emaIdentify{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+
+    width: 100%;
+    gap: 0.5vh;
+
+    padding: 0.5rem 0.5rem;
+
+    background: var(--thrid-color);
+}
+
+.container .emaIdentify .title{
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.container .emaIdentify p{
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Summary */
+.summary{
+    display: flex;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+
+    width: 30%;
+    gap: 2.5vh;
+
+    margin: 1.5vh;
+
+    padding: 1rem;
+
+    background: var(--sec-color);
+}
+
+/* Entry */
+.summary .entry{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 1vh;
+}
+
+.entry .currency{
+    font-weight: bold;
 }
