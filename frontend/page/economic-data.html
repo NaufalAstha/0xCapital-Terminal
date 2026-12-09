@@ -17,14 +17,13 @@
     </div>
 
     <main>
-        <iframe
-            class="economic-calender"
-            src="https://sslecal2.investing.com?columns=exc_flags,exc_importance,exc_actual,exc_forecast,exc_previous&importance=2,3&features=datepicker&countries=5&calType=week&timeZone=27&lang=1"
-            frameborder="0"
-            allowtransparency="true"
-            marginwidth="0"
-            marginheight="0">
-        </iframe>
+        <section class="economic-calendar" aria-label="Economic calendar">
+            <tv-economic-calendar
+                countries="us"
+                high-importance-only
+                theme="dark">
+            </tv-economic-calendar>
+        </section>
 
         <div class="dxy-chart" id="dxy-chart-container">
             <iframe
@@ -37,8 +36,8 @@
         </div>
     </main>
 
+    <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-economic-calendar.js"></script>
     <script src="../js/economic-data.js"></script>
-    <script src="../js/script.js"></script>
     <script src="../js/page-switch.js"></script>
 </body>
 </html>
