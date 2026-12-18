@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>0xCapital Terminal - liquidity</title>
+    <title>0xCapital Terminal - Liquidity</title>
     <link rel="stylesheet" href="../css/liquidity.css">
 </head>
 <body>
@@ -17,17 +17,104 @@
         <a href="../page/account.html"><span>F6</span> ACCOUNT</a>
     </div>
 
-    <div class="main">
-        <div class="money-container">
-            <p>$$$</p>
-        </div>
+    <main class="main">
+        <header class="page-heading">
+            <div>
+                <p class="eyebrow">MACRO OVERVIEW</p>
+                <h1>Liquidity Flow</h1>
+            </div>
+            <div class="heading-actions">
+                <p class="data-note" id="data-status" role="status">Connecting to market data…</p>
+                <button class="refresh-button" id="refresh-data" type="button">REFRESH</button>
+            </div>
+        </header>
 
-        <div class="us-container">
-            <p>US</p>
-        </div>
-    </div>
+        <section class="flow-canvas" aria-label="Liquidity flow between asset classes, global liquidity, and the US">
+            <section class="flow-card assets-class" aria-labelledby="assets-heading">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">RISK ASSETS</p>
+                        <h2 id="assets-heading">Asset Classes</h2>
+                    </div>
+                    <span class="card-index">01</span>
+                </div>
 
-<script src="../frontend/js/script.js"></script>
-<script src="../js/page-switch.js"></script>
+                <div class="asset-list">
+                    <div class="asset-row">
+                        <span class="asset-name">Gold <small>GC=F</small></span>
+                        <span class="asset-price" id="gold-price">—</span>
+                        <span class="asset-move" id="gold-move" data-trend="flat">—</span>
+                    </div>
+                    <div class="asset-row">
+                        <span class="asset-name">Stocks <small>SPY</small></span>
+                        <span class="asset-price" id="stock-price">—</span>
+                        <span class="asset-move" id="stock-move" data-trend="flat">—</span>
+                    </div>
+                    <div class="asset-row">
+                        <span class="asset-name">Crypto <small>BTC-USD</small></span>
+                        <span class="asset-price" id="crypto-price">—</span>
+                        <span class="asset-move" id="crypto-move" data-trend="flat">—</span>
+                    </div>
+                </div>
+                <p class="input-hint">Price and daily change versus the previous available close</p>
+            </section>
+
+            <div class="flow-link" id="assets-link" aria-label="Flow direction from asset classes to global liquidity">
+                <span aria-hidden="true">→</span>
+            </div>
+
+            <section class="flow-card money-container" aria-labelledby="liquidity-heading">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">CAPITAL HUB</p>
+                        <h2 id="liquidity-heading">Global Liquidity</h2>
+                    </div>
+                    <span class="card-index">02</span>
+                </div>
+                <div class="liquidity-symbol" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <p class="node-description">Tracks the direction of capital between risk assets and the US.</p>
+            </section>
+
+            <div class="flow-link" id="us-link" aria-label="Flow direction from global liquidity to the US">
+                <span aria-hidden="true">→</span>
+            </div>
+
+            <section class="flow-card us-container" aria-labelledby="us-heading">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">SAFE HAVEN</p>
+                        <h2 id="us-heading">United States</h2>
+                    </div>
+                    <span class="card-index">03</span>
+                </div>
+                <div class="rate-control">
+                    <span>3-month Treasury yield</span>
+                    <span class="rate-value" id="us-rate">—</span>
+                </div>
+                <span class="rate-status" id="rate-status" data-level="moderate">LOADING</span>
+                <p class="input-hint" id="rate-as-of">U.S. Treasury daily data</p>
+            </section>
+        </section>
+
+        <section class="signal-panel" id="flow-signal" data-signal="mixed" aria-live="polite">
+            <div class="signal-indicator" aria-hidden="true"></div>
+            <div>
+                <p class="eyebrow">CURRENT SIGNAL</p>
+                <h2 id="signal-title">Loading market data</h2>
+                <p id="signal-description">The flow estimate will appear after the latest asset prices and Treasury yield have been retrieved.</p>
+            </div>
+        </section>
+
+        <p class="method-note">
+            Rule of thumb: 3-month Treasury yield ≥ 4.5% + all assets down → US. Yield ≤ 3.5% + all assets up → asset classes.
+            Other combinations are shown as mixed. Prices come from Yahoo Finance; yields come from U.S. Treasury.
+            This is an indicative estimate, not observed capital flow or investment advice.
+        </p>
+    </main>
+
+    <script src="../js/liquidity.js"></script>
+    <script src="../js/page-switch.js"></script>
 </body>
 </html>
