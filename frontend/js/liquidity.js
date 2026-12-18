@@ -1,7 +1,15 @@
 (() => {
     const HIGH_RATE_THRESHOLD = 4.5;
     const LOW_RATE_THRESHOLD = 3.5;
-    const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+    const REFRESH_INTERVAL_MS = 60 * 1000;
+    const apiUrls = [new URL('/api/liquidity', window.location.href).href];
+    const localFallbackEnabled = (
+        window.location.protocol === 'file:' ||
+        ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)
+    );
+    if (localFallbackEnabled) {
+        apiUrls.push('http://127.0.0.1:8000/api/liquidity');
+    }
     const dataStatus = document.getElementById('data-status');
     const refreshButton = document.getElementById('refresh-data');
     const rateValue = document.getElementById('us-rate');
@@ -146,6 +154,40 @@
         return timestamp.toLocaleString();
     }
 
+    async function requestMarketData() {
+        let lastError;
+
+        for (const url of new Set(apiUrls)) {
+            try {
+                const response = await fetch(url, { cache: 'no-store' });
+                const contentType = response.headers.get('content-type') || '';
+                const data = contentType.includes('application/json')
+                    ? await response.json()
+                    : null;
+
+                if (!response.ok) {
+                    throw new Error(
+                        (data && data.error) || `Market data request failed (${response.status}).`
+                    );
+                }
+                if (!data) {
+                    throw new Error('Market data server returned an invalid response.');
+                }
+                return data;
+            } catch (error) {
+                lastError = error;
+            }
+        }
+
+        if (localFallbackEnabled && window.location.port !== '8000') {
+            throw new Error(
+                `${lastError ? lastError.message : 'No response.'} ` +
+                'The automatic Node.js data service is not available. Reopen this VS Code workspace and allow automatic tasks.'
+            );
+        }
+        throw lastError || new Error('Market data request failed.');
+    }
+
     async function fetchMarketData() {
         if (isLoading) {
             return;
@@ -156,12 +198,7 @@
         dataStatus.textContent = 'Fetching latest market data…';
 
         try {
-            const response = await fetch('/api/liquidity', { cache: 'no-store' });
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || `Market data request failed (${response.status}).`);
-            }
+            const data = await requestMarketData();
 
             if (
                 !data.usRate ||
@@ -175,7 +212,7 @@
             const changes = updateAssetReadings(data.assets || {});
             rateValue.textContent = `${data.usRate.value.toFixed(2)}%`;
             rateAsOf.textContent = `U.S. Treasury · as of ${data.usRate.date}`;
-            dataStatus.textContent = `Updated ${formatTimestamp(data.fetchedAt)} · refreshes every 5 minutes`;
+            dataStatus.textContent = `Checked ${formatTimestamp(data.fetchedAt)} · refreshes every minute`;
             updateFlow(data.usRate.value, changes);
         } catch (error) {
             const message = `Unable to retrieve current market data. ${error.message}`;
