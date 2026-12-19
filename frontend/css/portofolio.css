@@ -79,39 +79,34 @@ body{
     color: var(--color);
 }
 
-/* Container */
+/* Main */
+.main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    margin-top: 1rem;
+}
+
+.main .left{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 2rem;
+    padding: 1rem;
+
+    background: var(--sec-color);
+}
+
 .container{
     display: flex;
     justify-content: center;
     align-items: center;
-
-    height: 100%;
-    width: 90%;
-
-    margin: 1.5rem;
-}
-
-.assets-container{
-    display: flex;
-    justify-content: left;
-    align-items: center;
     flex-direction: column;
 
-    background-color: var(--sec-color);
-
-    width: 20%;
-    min-height: 90vh;
-}
-
-.assets-container .assets{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 1.5vh;
-}
-
-.assets .assets-name{
-    font-size: 1.2rem;
-    font-weight: bold;
+    gap: 0.5rem;
 }

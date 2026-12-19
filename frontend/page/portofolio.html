@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>0xCapital Terminal - Portofolio</title>
+    <title>0xCapital Terminal - Valuation Model</title>
     <link rel="stylesheet" href="../css/portofolio.css">
 </head>
 <body>
@@ -18,17 +18,27 @@
 
     </div>
 
-    <div class="container">
-        <div class="pie-chart"></div>
-
-        <div class="assets-container">
-            <h4>PORTOFOLIO</h4>
-
-            <div class="assets">
-                <p id="assets" class="assets-name">GOLD</p>
-                <p id="persentage">100%</p>
+    <div class="main">
+        <div class="left">
+            <div class="container">
+                <p>STOCK</p>
+                <select name="stock" id="stock">
+                    <option value="bca">BBCA</option>
+                    <option value="astra">ASII</option>
+                    <option value="bri">BBRI</option>
+                    <option value="dada">DADA</option>
+                </select>
             </div>
             
+            <div class="container">
+                <p>VALUATION MODEL</p>
+                <select name="v-model" id="v-model">
+                    <option value="eps">EPS</option>
+                    <option value="bpv">BPV</option>
+                    <option value="dcf">DCF</option>
+                    <option value="ddm">DDM</option>
+                </select>
+            </div>
         </div>
     </div>
 
