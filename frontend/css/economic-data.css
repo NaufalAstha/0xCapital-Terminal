@@ -1,62 +1,79 @@
-:root {
-    --background: #000;
-    --color: #fff;
-    --sec-color: #151515;
-    --third-color: #252525;
-    --highlight: #FFAE11;
+:root{
+    --bakcground : #000;
+    --color : #fff;
+    --sec-color : #151515;
+    --thrid-color: #252525;
+    --highlight : #FFAE11;
 }
 
-* {
+*{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body {
+body{
     display: flex;
+    justify-content: center;
     flex-direction: column;
+
     min-height: 100vh;
-    background: var(--background);
+    min-height: 100dvh;
+
+    background: var(--bakcground);
     color: var(--color);
+
     font-family: 'Poppins', sans-serif;
 }
 
 /* Topbar */
-.topbar {
+.topbar{
     display: flex;
     justify-content: space-between;
     align-items: center;
     text-align: center;
+
     height: 4vh;
-    min-height: 36px;
+    flex: 0 0 4vh;
+
     background: var(--sec-color);
 }
 
-.topbar span {
+.topbar span{
     color: var(--highlight);
 }
 
-.topbar a {
+.topbar a{
     display: flex;
     justify-content: center;
     align-items: center;
+
     text-decoration: none;
     font-weight: 800;
     font-size: 1.1vh;
+
     gap: 0.5vh;
-    border: 1px solid var(--third-color);
+
+    border: 1px solid var(--thrid-color);
+
     color: var(--color);
+
     width: 100%;
     height: 100%;
 }
 
-.topbar .active {
+.topbar .nav{
+    display: flex;
+    justify-content: space-between;
+}
+
+.topbar .active{
     border: 1px solid var(--highlight);
     background: var(--highlight);
     color: var(--color);
 }
 
-.topbar .active span {
+.topbar .active span{
     color: var(--color);
 }
 
