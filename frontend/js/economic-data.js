@@ -1,40 +1,29 @@
 (function () {
-            const container = document.getElementById('dxy-chart-container');
-            const iframe = document.getElementById('dxy-chart-iframe');
-            let lastWidth = 0;
-            let lastHeight = 0;
-            let resizeTimer;
+    const container = document.getElementById('dxy-chart-container');
+    if (!container) return;
 
-            function loadResponsiveChart() {
-                const width = Math.floor(container.clientWidth);
-                const height = Math.floor(container.clientHeight);
+    const widgetContainer = document.createElement('div');
+    widgetContainer.className = 'tradingview-widget-container';
 
-                if (!width || !height) return;
+    const widget = document.createElement('div');
+    widget.className = 'tradingview-widget-container__widget';
 
-                if (Math.abs(width - lastWidth) < 20 && Math.abs(height - lastHeight) < 50) {
-                    return;
-                }
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.async = true;
+    script.textContent = JSON.stringify({
+        autosize: true,
+        symbol: 'CAPITALCOM:DXY',
+        interval: '60',
+        timezone: 'Etc/UTC',
+        theme: 'dark',
+        style: '1',
+        locale: 'en',
+        allow_symbol_change: false,
+        calendar: false,
+        support_host: 'https://www.tradingview.com'
+    });
 
-                lastWidth = width;
-                lastHeight = height;
-
-                const params = new URLSearchParams({
-                    pair_ID: '942611',
-                    width: width,
-                    height: height,
-                    interval: '1800',
-                    plotStyle: 'line',
-                    domain_ID: '1',
-                    lang_ID: '1',
-                    timezone_ID: '21'
-                });
-
-                iframe.src = `https://ssltvc.investing.com/?${params.toString()}`;
-            }
-
-            window.addEventListener('DOMContentLoaded', loadResponsiveChart);
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(loadResponsiveChart, 300);
-            });
-        })();
+    widgetContainer.append(widget, script);
+    container.appendChild(widgetContainer);
+})();
